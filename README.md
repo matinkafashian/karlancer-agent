@@ -97,3 +97,22 @@ The automated test suite covers proposal validation, pacing, quota circuits, fir
 deduplication, Telegram outbox behavior, migrations, APIs, and the n8n exports. Production health
 must still be checked after each deployment; passing tests cannot guarantee that an external site
 has not changed.
+
+
+## Submission and recovery
+
+```mermaid
+flowchart LR
+A[Project feed] --> B[Match and draft]
+B --> C{Both submission controls enabled?}
+C -->|No| D[Keep draft]
+C -->|Yes| E[Attempt submission]
+E -->|Uncertain result| F[Stop for reconciliation]
+E -->|Confirmed| G[Track first reply]
+```
+
+A browser timeout can occur after the marketplace accepts a proposal. Treat an ambiguous result as a reconciliation task. Check the marketplace record before authorizing another attempt.
+
+**Local verification:** 384 tests passed. The [PostgreSQL integration test](tests/integration/test_postgres_repository.py) was skipped because no isolated test database was configured. This run did not submit live proposals.
+
+[Reviewed source revision ddffd2a](https://github.com/matinkafashian/karlancer-agent/tree/ddffd2a8e590de86632340079fc702d872c91a5f)
