@@ -1,8 +1,8 @@
 # Karlancer Agent
 
-Private, VPS-ready automation for discovering relevant Karlancer projects, drafting tailored
-Persian proposals, submitting them at a human pace, and notifying the owner when an employer
-replies for the first time.
+This Python agent matches freelance projects to a skills profile, drafts Persian proposals and tracks first replies. PostgreSQL stores workflow state so the service can recover from interruptions and avoid duplicate submissions.
+
+The repository is public. Deployment data and credentials stay private. Automated submission is optional and requires both controls described below. Operators are responsible for following the marketplace’s terms.
 
 ## What it does
 
